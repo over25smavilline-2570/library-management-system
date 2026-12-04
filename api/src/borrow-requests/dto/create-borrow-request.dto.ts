@@ -3,7 +3,7 @@
 export class CreateBorrowRequestDto {
   @IsInt()
   @Min(1)
-  bookId: number;
+  bookId!: number;
 
   @IsOptional()
   @IsDateString()
