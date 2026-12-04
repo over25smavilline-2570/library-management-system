@@ -15,7 +15,7 @@ export class BorrowRequestsService {
 
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(userId: number, dto: CreateBorrowRequestDto) {
+  async create(userId: string, dto: CreateBorrowRequestDto) {
     const book = await this.prisma.book.findUnique({
       where: { id: dto.bookId },
     });

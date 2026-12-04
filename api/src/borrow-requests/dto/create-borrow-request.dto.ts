@@ -1,9 +1,9 @@
-﻿import { IsDateString, IsInt, IsOptional, Min } from 'class-validator';
+﻿import { IsDateString, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CreateBorrowRequestDto {
-  @IsInt()
-  @Min(1)
-  bookId!: number;
+  @IsString()
+  @IsNotEmpty()
+  bookId!: string;
 
   @IsOptional()
   @IsDateString()

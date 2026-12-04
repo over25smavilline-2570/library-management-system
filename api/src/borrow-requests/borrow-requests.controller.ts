@@ -25,7 +25,7 @@ export class BorrowRequestsController {
     @Body() dto: CreateBorrowRequestDto,
   ) {
     const userId = req.user.userId ?? req.user.sub ?? req.user.id;
-    return this.borrowRequestsService.create(Number(userId), dto);
+    return this.borrowRequestsService.create(String(userId), dto);
   }
 
   @Get()

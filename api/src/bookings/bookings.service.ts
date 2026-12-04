@@ -1,4 +1,4 @@
-﻿import {
+import {
   BadRequestException,
   ConflictException,
   Injectable,
@@ -17,7 +17,7 @@ function toMinutes(hhmm: string): number {
 export class BookingsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(userId: number, dto: CreateBookingDto) {
+  async create(userId: string | number, dto: CreateBookingDto) {
     const startMins = toMinutes(dto.startTime);
     const endMins = toMinutes(dto.endTime);
 
@@ -68,7 +68,7 @@ export class BookingsService {
 
     return this.prisma.booking.create({
       data: {
-        userId,
+        userId: String(userId),
         spaceId: dto.spaceId,
         date: bookingDate,
         startTime: dto.startTime,
