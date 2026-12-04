@@ -1,10 +1,13 @@
 ﻿import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useReadingList } from '../context/ReadingListContext.jsx';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 export default function BookDetail() {
   const { id } = useParams();
+  const { items, addBook, removeBook } = useReadingList();
+
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -37,6 +40,8 @@ export default function BookDetail() {
     loadBook();
     return () => controller.abort();
   }, [id]);
+
+  const isSaved = book ? items.some((entry) => String(entry.id) === String(book.id)) : false;
 
   return (
     <main style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem 1rem' }}>
@@ -105,6 +110,41 @@ export default function BookDetail() {
               </dd>
             </div>
           </dl>
+
+          <div style={{ marginTop: '1.5rem' }}>
+            {isSaved ? (
+              <button
+                type="button"
+                onClick={() => removeBook(book.id)}
+                style={{
+                  padding: '0.55rem 1rem',
+                  borderRadius: '6px',
+                  border: '1px solid #cbd5e1',
+                  backgroundColor: '#f8fafc',
+                  cursor: 'pointer',
+                  fontWeight: 600,
+                }}
+              >
+                Remove from Reading List
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => addBook(book)}
+                style={{
+                  padding: '0.55rem 1rem',
+                  borderRadius: '6px',
+                  border: 'none',
+                  backgroundColor: '#2563eb',
+                  color: '#fff',
+                  cursor: 'pointer',
+                  fontWeight: 600,
+                }}
+              >
+                Add to Reading List
+              </button>
+            )}
+          </div>
         </article>
       )}
     </main>
