@@ -1,0 +1,147 @@
+﻿{
+  "info": {
+    "name": "Library Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"librarian@example.com\",\n  \"password\": \"Password123!\",\n  \"name\": \"Head Librarian\",\n  \"role\": \"LIBRARIAN\"\n}"
+        },
+        "url": { "raw": "http://localhost:3000/auth/register", "host": ["localhost"], "port": "3000", "path": ["auth", "register"] }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"librarian@example.com\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": { "raw": "http://localhost:3000/auth/login", "host": ["localhost"], "port": "3000", "path": ["auth", "login"] }
+      }
+    },
+    {
+      "name": "Genres - List",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:3000/genres", "host": ["localhost"], "port": "3000", "path": ["genres"] }
+      }
+    },
+    {
+      "name": "Genres - Get One",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:3000/genres/:id", "host": ["localhost"], "port": "3000", "path": ["genres", ":id"] }
+      }
+    },
+    {
+      "name": "Genres - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Technology\",\n  \"description\": \"Software and systems\"\n}"
+        },
+        "url": { "raw": "http://localhost:3000/genres", "host": ["localhost"], "port": "3000", "path": ["genres"] }
+      }
+    },
+    {
+      "name": "Genres - Update",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Updated description\"\n}"
+        },
+        "url": { "raw": "http://localhost:3000/genres/:id", "host": ["localhost"], "port": "3000", "path": ["genres", ":id"] }
+      }
+    },
+    {
+      "name": "Genres - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "http://localhost:3000/genres/:id", "host": ["localhost"], "port": "3000", "path": ["genres", ":id"] }
+      }
+    },
+    {
+      "name": "Books - List (Filter, Search, Paginate)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/books?page=1&limit=10",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["books"],
+          "query": [
+            { "key": "genreId", "value": "", "disabled": true },
+            { "key": "search", "value": "", "disabled": true },
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Books - Get One",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:3000/books/:id", "host": ["localhost"], "port": "3000", "path": ["books", ":id"] }
+      }
+    },
+    {
+      "name": "Books - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Clean Architecture\",\n  \"author\": \"Robert C. Martin\",\n  \"isbn\": \"978-0134494166\",\n  \"publishedYear\": 2017,\n  \"copiesTotal\": 5,\n  \"genreId\": \"replace-with-genre-id\"\n}"
+        },
+        "url": { "raw": "http://localhost:3000/books", "host": ["localhost"], "port": "3000", "path": ["books"] }
+      }
+    },
+    {
+      "name": "Books - Update",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"copiesAvail\": 4\n}"
+        },
+        "url": { "raw": "http://localhost:3000/books/:id", "host": ["localhost"], "port": "3000", "path": ["books", ":id"] }
+      }
+    },
+    {
+      "name": "Books - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "http://localhost:3000/books/:id", "host": ["localhost"], "port": "3000", "path": ["books", ":id"] }
+      }
+    }
+  ]
+}
